@@ -217,6 +217,7 @@ Widget _wrapWithBackground({
   Brightness? brightness,
   required Widget child,
   bool updateSystemUiOverlay = true,
+  double blurIntensity = 10.0,
   bool enableBackgroundFilterBlur = true,
 }) {
   Widget result = child;
@@ -252,7 +253,7 @@ Widget _wrapWithBackground({
   return ClipRect(
     child: BackdropFilter(
       enabled: backgroundColor.alpha != 0xFF && enableBackgroundFilterBlur,
-      filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
+      filter: ImageFilter.blur(sigmaX: blurIntensity, sigmaY: blurIntensity),
       child: childWithBackground,
     ),
   );
@@ -380,6 +381,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
     this.padding,
     this.transitionBetweenRoutes = true,
     this.heroTag = _defaultHeroTag,
+    this.blurIntensity = 10.0,
     this.bottom,
   }) : largeTitle = null,
        assert(
@@ -414,6 +416,7 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
     this.padding,
     this.transitionBetweenRoutes = true,
     this.heroTag = _defaultHeroTag,
+    this.blurIntensity = 10.0,
     this.bottom,
   }) : middle = null,
        automaticallyImplyMiddle = automaticallyImplyTitle,
@@ -614,6 +617,8 @@ class CupertinoNavigationBar extends StatefulWidget implements ObstructingPrefer
   /// [transitionBetweenRoutes] to false.
   /// {@endtemplate}
   final Object heroTag;
+
+  final double blurIntensity;
 
   /// A widget to place at the bottom of the navigation bar.
   ///
@@ -835,6 +840,7 @@ class _CupertinoNavigationBarState extends State<CupertinoNavigationBar> {
       border: effectiveBorder,
       backgroundColor: effectiveBackgroundColor,
       brightness: widget.brightness,
+      blurIntensity: widget.blurIntensity,
       enableBackgroundFilterBlur: widget.enableBackgroundFilterBlur,
       child: DefaultTextStyle(style: CupertinoTheme.of(context).textTheme.textStyle, child: navBar),
     );
